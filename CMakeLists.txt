@@ -17,14 +17,23 @@ if(NOT CPYTHON_VERSION)
       "Specify the required CPython version.  Use e.g. 3.9;EXACT for exact version")
 endif()
 
-find_package(Python ${CPYTHON_VERSION} COMPONENTS Interpreter Development)
+# When cross-compiling, the host interpreter is unrelated to the target
+# Python.  FindPython demands both to have the same version and silently
+# drops Development if they differ.  We do not need the interpreter.
+if(CMAKE_CROSSCOMPILING)
+  set(PYTHON_COMPONENTS Development)
+else()
+  set(PYTHON_COMPONENTS Interpreter Development)
+endif()
+
+find_package(Python ${CPYTHON_VERSION} COMPONENTS ${PYTHON_COMPONENTS})
 if(CMAKE_VERSION VERSION_LESS 3.18 AND Python_Development_FOUND)
   set(Python_Development.Embed_FOUND ON)
 endif()
 
 if(NOT Python_Development.Embed_FOUND AND PYTHON_PREFER_DEBUG)
   set(Python_FIND_ABI "ANY" "ANY" "ANY")
-  find_package(Python ${CPYTHON_VERSION} COMPONENTS Interpreter Development)
+  find_package(Python ${CPYTHON_VERSION} COMPONENTS ${PYTHON_COMPONENTS})
   if(CMAKE_VERSION VERSION_LESS 3.18 AND Python_Development_FOUND)
     set(Python_Development.Embed_FOUND ON)
   endif()
