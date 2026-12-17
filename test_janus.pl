@@ -452,6 +452,8 @@ test(gc2, [GCed0,GCed] == [10 000, 10 000]) :-
     garbage_collect_atoms,
     set_prolog_gc_thread(Old),
     py_call(demo:gced, GCed).
+test(tuple_element, Extra == 0) :-
+    py_call(demo:element_refcount(-(x, -(y)), 1), Extra).
 test(free, GCed == 1) :-
     py_setattr(demo, gced, 0),
     py_call(demo:'GCAble'(), Obj),
