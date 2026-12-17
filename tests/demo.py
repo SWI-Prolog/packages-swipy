@@ -1,5 +1,6 @@
 # This Python module defines some functions that support our tests
 
+import sys
 from janus_swi import query, query_once, PLAIN_TRUTHVALS, PrologError
 import janus_swi as janus
 
@@ -36,6 +37,10 @@ def echo_v(d):
 
 def tuple():
     return (1,2)
+
+def element_refcount(t, i):
+    """References to element i of tuple t besides t's own and this call's"""
+    return sys.getrefcount(t[i]) - 2
 
 # Unicode support
 

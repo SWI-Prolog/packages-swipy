@@ -1626,7 +1626,6 @@ py_from_prolog_guarded(term_t t, PyObject **obj)
 	  { Py_CLEAR(tp);
 	    return false;
 	  }
-	  Py_INCREF(py_arg);
 	  PyTuple_SetItem(tp, i, py_arg);
 	}
 	PL_reset_term_refs(arg);
